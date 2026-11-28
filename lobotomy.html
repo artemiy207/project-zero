@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d0b"><title>LOBOTOMY // PROJECT ZERO</title>
+<style>
+:root{--bg:#080d0b;--panel:#101a14;--line:#294a36;--green:#78ffad;--muted:#91a99a;--white:#eafff0}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 35%,#1b5133 0%,#080d0b 65%);color:var(--white);font:15px/1.5 system-ui,Segoe UI,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.08;background-image:linear-gradient(#7cffad 1px,transparent 1px),linear-gradient(90deg,#7cffad 1px,transparent 1px);background-size:32px 32px}
+main{position:relative;width:min(520px,100%);text-align:center;border:1px solid var(--line);border-radius:22px;padding:clamp(28px,7vw,54px);background:linear-gradient(145deg,#14231aee,#0c130fee);box-shadow:0 25px 90px #0008}
+.brand{color:var(--green);font:900 12px ui-monospace,monospace;letter-spacing:.2em}h1{color:var(--green);font:900 clamp(32px,8vw,54px)/1 ui-monospace,monospace;letter-spacing:.08em;margin:30px 0 12px;text-shadow:0 0 30px #64ff9c44}
+p{color:var(--muted);margin:0 0 30px}.play{width:100%;min-height:76px;border:1px solid #70e99a;border-radius:14px;background:linear-gradient(135deg,#1c6539,#12351f);color:#eafff0;font:900 18px ui-monospace,monospace;letter-spacing:.12em;cursor:pointer;box-shadow:0 0 30px #64ff9c22;transition:.18s}
+.play:hover{transform:translateY(-2px);box-shadow:0 10px 35px #64ff9c33}.play:active{transform:scale(.98)}.play:disabled{opacity:.65;cursor:default}
+.back{display:inline-block;margin-top:24px;color:var(--muted);text-decoration:none;font:12px ui-monospace,monospace}.back:hover{color:var(--green)}.hint{min-height:20px;margin-top:14px;color:var(--green);font:11px ui-monospace,monospace}
+</style></head>
+<body><main><div class="brand">◈ PROJECT ZERO // SOUND MODULE</div><h1>LOBOTOMY</h1><p>Одна кнопка. Один очень сомнительный звук.</p><button class="play" id="play">▶ НАЖАТЬ</button><div class="hint" id="hint">AUDIO STANDBY</div><a class="back" href="index.html">← НА ГЛАВНУЮ</a></main>
+<script>
+let audioCtx;
+const button=document.getElementById('play'),hint=document.getElementById('hint');
+async function playLobotomy(){
+  button.disabled=true;hint.textContent='PLAYING...';
+  try{
+    const AudioContext=window.AudioContext||window.webkitAudioContext;
+    audioCtx=audioCtx||new AudioContext();await audioCtx.resume();
+    const now=audioCtx.currentTime,duration=2.15;
+    const master=audioCtx.createGain();master.gain.setValueAtTime(.0001,now);master.gain.exponentialRampToValueAtTime(.72,now+.035);master.gain.exponentialRampToValueAtTime(.0001,now+duration);master.connect(audioCtx.destination);
+    const shaper=audioCtx.createWaveShaper();const curve=new Float32Array(44100);for(let i=0;i<curve.length;i++){const x=i*2/curve.length-1;curve[i]=Math.tanh(5*x)}shaper.curve=curve;shaper.oversample='4x';shaper.connect(master);
+    const osc=audioCtx.createOscillator(),sub=audioCtx.createOscillator(),gain=audioCtx.createGain();
+    osc.type='sawtooth';osc.frequency.setValueAtTime(880,now);osc.frequency.exponentialRampToValueAtTime(115,now+.42);osc.frequency.setValueAtTime(330,now+.48);osc.frequency.exponentialRampToValueAtTime(48,now+1.65);
+    sub.type='square';sub.frequency.setValueAtTime(62,now);sub.frequency.exponentialRampToValueAtTime(28,now+duration);
+    gain.gain.value=.8;osc.connect(gain);sub.connect(gain);gain.connect(shaper);
+    const noiseBuffer=audioCtx.createBuffer(1,Math.floor(audioCtx.sampleRate*.55),audioCtx.sampleRate),data=noiseBuffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/data.length,2);
+    const noise=audioCtx.createBufferSource(),noiseGain=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();noise.buffer=noiseBuffer;filter.type='bandpass';filter.frequency.value=1250;filter.Q.value=.7;noiseGain.gain.setValueAtTime(.35,now);noiseGain.gain.exponentialRampToValueAtTime(.001,now+.55);noise.connect(filter);filter.connect(noiseGain);noiseGain.connect(shaper);
+    osc.start(now);sub.start(now);noise.start(now);osc.stop(now+duration);sub.stop(now+duration);noise.stop(now+.56);
+    setTimeout(()=>{button.disabled=false;hint.textContent='AUDIO STANDBY';},2300);
+  }catch(e){button.disabled=false;hint.textContent='НЕ УДАЛОСЬ ВОСПРОИЗВЕСТИ ЗВУК';}
+}
+button.addEventListener('click',playLobotomy);
+</script></body></html>
