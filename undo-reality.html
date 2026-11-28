@@ -1,4 +1,72 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ОТМЕНИТЬ РЕАЛЬНОСТЬ // ZERO</title><style>
-:root{--g:#78ffad;--m:#91a99a;--l:#294a36}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:18px;background:radial-gradient(ellipse at 50% 20%,#1b5133,#080d0b 68%);color:#eafff0;font:15px system-ui;transition:filter .3s}main{width:min(620px,100%);padding:clamp(25px,6vw,48px);border:1px solid var(--l);border-radius:20px;background:#0c130fee;text-align:center}.tag{font:11px monospace;letter-spacing:.2em;color:var(--m)}h1{font:900 clamp(29px,7vw,48px) monospace;color:var(--g);margin:24px 0 8px}p{color:var(--m)}button{width:100%;padding:18px;border:1px solid #70e99a;border-radius:12px;background:#174a2b;color:white;font:900 16px monospace;cursor:pointer;margin-top:16px}#state{margin-top:20px;min-height:90px;padding:16px;border:1px solid var(--l);border-radius:12px;color:var(--g);font:13px/1.7 monospace;white-space:pre-line}.back{display:block;margin-top:22px;color:var(--m);text-decoration:none;font:12px monospace}</style></head><body><main><div class="tag">PROJECT ZERO // REALITY RESTORE</div><h1>ОТМЕНИТЬ РЕАЛЬНОСТЬ</h1><p>Последнее действие будет отменено. Вероятно.</p><button id="undo">ОТМЕНИТЬ ПОСЛЕДНЕЕ ДЕЙСТВИЕ</button><div id="state">РЕАЛЬНОСТЬ СТАБИЛЬНА.<br>ИСТОРИЯ ИЗМЕНЕНИЙ ПУСТА.</div><a class="back" href="index.html">← НА ГЛАВНУЮ</a></main><script>
-let n=0;const msgs=["Отменяем последний вдох... запрос отклонён.","Отменено ваше желание нажать кнопку. Но кнопка уже нажата.","Отмена отмены отменена.","Восстановлена версия реальности 0.0.1.","Ошибка: исходное состояние не найдено.","Вы никогда не заходили на эту страницу. Наверное.","Реальность перезагружена. Ошибка осталась."];
-const s=document.querySelector("#state");document.querySelector("#undo").onclick=()=>{n++;s.textContent="UNDO #"+n+"\n"+msgs[(n-1)%msgs.length];document.body.style.filter="hue-rotate("+(n*19%360)+"deg)";if(n%3===0)s.textContent+="\nПРЕДУПРЕЖДЕНИЕ: НЕСТАБИЛЬНОСТЬ НАРАСТАЕТ.";};</script></body></html>
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d0b"><title>ОТМЕНИТЬ РЕАЛЬНОСТЬ // ZERO</title>
+<style>
+:root{--g:#8affb5;--m:#8ca596;--line:#294a36;--red:#ff6577;--bg:#080d0b}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#19452c 0%,#080d0b 65%);color:#eafff0;font:14px/1.5 system-ui,Segoe UI,sans-serif;overflow-x:hidden;transition:background .5s,filter .4s}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;background-image:linear-gradient(#7cffad 1px,transparent 1px),linear-gradient(90deg,#7cffad 1px,transparent 1px);background-size:30px 30px}
+body.glitch:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:10;background:repeating-linear-gradient(0deg,transparent 0 3px,#8affb51a 4px 5px);animation:scan .16s steps(2) infinite}
+@keyframes scan{50%{transform:translateY(3px);opacity:.35}}@keyframes shake{0%,100%{transform:translate(0)}20%{transform:translate(-5px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-3px,-1px)}80%{transform:translate(3px,2px)}}
+@keyframes pulse{50%{box-shadow:0 0 34px #ff526855}}@keyframes spin{to{transform:rotate(360deg)}}
+.wrap{width:min(980px,100%);margin:auto;padding:18px;position:relative;z-index:1}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:7px 0 15px;font:11px monospace;letter-spacing:.15em;color:var(--m)}
+.brand{color:var(--g);font-weight:900}.status{display:flex;align-items:center;gap:8px}.dot{width:7px;height:7px;border-radius:50%;background:var(--g);box-shadow:0 0 10px var(--g)}
+main{max-width:760px;margin:clamp(25px,6vh,65px) auto 30px;padding:clamp(22px,5vw,48px);border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#111b15f5,#090f0bf5);box-shadow:0 28px 100px #0008;position:relative;overflow:hidden}
+main:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--g);opacity:.55}
+.eyebrow{font:10px monospace;letter-spacing:.22em;color:var(--m)}h1{font:900 clamp(30px,7vw,60px)/1.02 ui-monospace,monospace;letter-spacing:-.05em;color:var(--g);margin:18px 0 12px;text-shadow:0 0 28px #64ff9c35}
+.sub{color:#a9c1b1;margin:0 0 25px}.meters{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:25px 0}
+.meter{border:1px solid var(--line);border-radius:10px;padding:11px;background:#0b140e}.meter small{display:block;color:var(--m);font:10px monospace;letter-spacing:.1em}.meter b{display:block;color:var(--g);font:700 20px monospace;margin-top:4px}
+.bar{height:5px;background:#1c2a20;border-radius:9px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--g);transition:width .35s}
+.action{width:100%;padding:19px 14px;border:1px solid #76f6a1;border-radius:12px;background:linear-gradient(110deg,#1a5a33,#10351f);color:#f1fff5;font:900 15px monospace;letter-spacing:.06em;cursor:pointer;transition:.15s;box-shadow:0 0 25px #64ff9c18}
+.action:hover{transform:translateY(-2px);box-shadow:0 9px 30px #64ff9c2c}.action:active{transform:scale(.99)}.action.danger{border-color:var(--red);background:linear-gradient(110deg,#65202b,#32131a);animation:pulse 1s infinite;color:white}
+.console{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:#070c09;padding:15px;text-align:left;min-height:150px}
+.console-head{display:flex;justify-content:space-between;color:var(--m);font:10px monospace;letter-spacing:.12em;border-bottom:1px solid #203328;padding-bottom:9px;margin-bottom:10px}
+#feed{font:12px/1.8 ui-monospace,monospace;color:var(--g);min-height:92px;white-space:pre-wrap}.line{display:block}.dim{color:#607d6b}
+.controls{display:flex;gap:9px;margin-top:12px}.secondary{flex:1;padding:11px;border:1px solid var(--line);border-radius:9px;background:#101a14;color:var(--m);font:11px monospace;cursor:pointer}.secondary:hover{border-color:var(--g);color:var(--g)}
+.history{margin-top:24px;border-top:1px solid var(--line);padding-top:15px}.history h2{font:11px monospace;letter-spacing:.16em;color:var(--m);margin:0 0 10px}.log{display:grid;gap:6px;max-height:155px;overflow:auto}.entry{display:flex;gap:10px;font:11px/1.5 monospace;color:#9bb4a3}.entry b{color:var(--g);font-weight:500}.back{display:block;text-align:center;margin:22px auto 0;color:var(--m);text-decoration:none;font:11px monospace}.back:hover{color:var(--g)}
+#overlay{display:none;position:fixed;inset:0;z-index:20;background:#020503ed;place-items:center;padding:20px;text-align:center}#overlay.show{display:grid}.modal{max-width:520px;border:1px solid var(--red);background:#100b0d;padding:35px;border-radius:16px;box-shadow:0 0 80px #ff526833}.modal h2{color:var(--red);font:900 28px monospace}.modal p{color:#c7aeb2}.modal button{padding:12px 22px;background:#421922;color:white;border:1px solid var(--red);border-radius:8px;font:12px monospace;cursor:pointer}
+body.inverted{filter:invert(1) hue-rotate(180deg)}body.mirror main{transform:scaleX(-1)}body.tilt main{transform:rotate(2deg)}body.mini main{transform:scale(.92)}body.broken{background:#19080c}
+@media(max-width:560px){.meters{grid-template-columns:1fr 1fr}.meter:last-child{grid-column:span 2}.controls{flex-direction:column}header{font-size:9px}}
+</style></head><body><div class="wrap">
+<header><div class="brand">◈ PROJECT ZERO</div><div class="status"><span class="dot" id="dot"></span><span id="status">REALITY: STABLE</span></div></header>
+<main id="panel"><div class="eyebrow">REALITY RESTORE SYSTEM // BUILD 0.0.1</div><h1 id="heading">ОТМЕНИТЬ<br>РЕАЛЬНОСТЬ</h1><p class="sub" id="subtitle">Последнее действие будет отменено. Вероятно.</p>
+<div class="meters"><div class="meter"><small>ЦЕЛОСТНОСТЬ МИРА</small><b id="integrity">100%</b><div class="bar"><i id="integrityBar"></i></div></div><div class="meter"><small>ОТМЕНЕНО ДЕЙСТВИЙ</small><b id="count">0</b></div><div class="meter"><small>УРОВЕНЬ ХАОСА</small><b id="chaos">0%</b><div class="bar"><i id="chaosBar"></i></div></div></div>
+<button class="action" id="undo">↶ ОТМЕНИТЬ ПОСЛЕДНЕЕ ДЕЙСТВИЕ</button>
+<section class="console"><div class="console-head"><span>СИСТЕМНЫЙ ТЕРМИНАЛ</span><span id="clock">00:00:00</span></div><div id="feed"><span class="line">[BOOT] Проверка реальности завершена.</span><span class="line">[OK] Мир существует.</span><span class="line dim">[WAIT] Ожидание команды пользователя...</span></div></section>
+<div class="controls"><button class="secondary" id="reset">↻ ВОССТАНОВИТЬ РЕАЛЬНОСТЬ</button><button class="secondary" id="secret">??? СЕКРЕТНАЯ КОМАНДА</button></div>
+<div class="history"><h2>// ЖУРНАЛ НАРУШЕНИЙ</h2><div class="log" id="history"><div class="entry"><b>00</b><span>Нарушений пока нет. Наслаждайтесь.</span></div></div></div>
+<a class="back" href="index.html">← НА ГЛАВНУЮ</a></main></div>
+<div id="overlay"><div class="modal"><div class="eyebrow">CRITICAL SYSTEM MESSAGE</div><h2 id="endTitle">МИР НЕ НАЙДЕН</h2><p id="endText">Система больше не понимает, что нужно восстанавливать.</p><button id="close">ПРИНЯТЬ НЕИЗБЕЖНОЕ</button></div></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);let n=0,chaos=0,integrity=100,secretClicks=0;
+const feed=$('feed'),history=$('history'),body=document.body;
+const events=[
+["ОТМЕНА НЕВОЗМОЖНА","Попытка отменить нажатие кнопки. Но кнопка уже нажата.", "Система заметила парадокс."],
+["ПАМЯТЬ ПОВРЕЖДЕНА","Удалено воспоминание о том, зачем вы сюда пришли.","Кто-то только что забыл этот текст."],
+["ВРЕМЯ ПОШЛО НАЗАД","Часы сделали шаг назад. Ваше время не вернулось.","Временная линия теперь слегка помята."],
+["ОШИБКА ГРАВИТАЦИИ","Интерфейс на секунду забыл, где у него низ.","Не пытайтесь смотреть на экран под углом."],
+["ЗЕРКАЛЬНЫЙ СБОЙ","Реальность отразилась сама в себе.","Кажется, вы читаете это наоборот. Почти."],
+["ЦВЕТОВОЙ КОНТРОЛЬ ПОТЕРЯН","Цвета больше не согласованы с реальностью.","Кто-то перекрасил законы физики."],
+["ДВОЙНАЯ ЭКСПОЗИЦИЯ","Система видит два экземпляра пользователя.","Один из них явно лишний."],
+["СВЯЗЬ С АРХИВОМ ПОТЕРЯНА","Архив утверждает, что этой страницы не существует.","Но вы всё ещё здесь."],
+["КРИТИЧЕСКОЕ РАСХОЖДЕНИЕ","Последняя версия мира не совпадает с текущей.","Попытка автоматического исправления провалилась."],
+["ПОСЛЕДНЕЕ ПРЕДУПРЕЖДЕНИЕ","Реальность просит прекратить эксперименты.","Пользователь проигнорировал просьбу."]
+];
+const effects=[()=>{body.classList.add('glitch');setTimeout(()=>body.classList.remove('glitch'),650)},()=>{body.classList.toggle('inverted')},()=>{body.classList.toggle('mirror')},()=>{body.classList.toggle('tilt')},()=>{body.classList.toggle('mini')},()=>{body.classList.toggle('broken')},()=>{body.style.letterSpacing=(n%2?'2px':'0')},()=>{$('heading').textContent=n%2?'ОТМЕНИТЬ РЕАЛЬНОСТЬ':'ОТМЕНИТЬ\nРЕАЛЬНОСТЬ'},()=>{body.classList.add('glitch');setTimeout(()=>body.classList.remove('glitch'),1200)},()=>{$('dot').style.background='var(--red)'}];
+function write(message){const line=document.createElement('span');line.className='line';line.textContent='> '+message;feed.appendChild(line);while(feed.children.length>8)feed.removeChild(feed.firstChild);feed.scrollTop=feed.scrollHeight}
+function log(message){const row=document.createElement('div');row.className='entry';const b=document.createElement('b');b.textContent=String(n).padStart(2,'0');const s=document.createElement('span');s.textContent=message;row.append(b,s);history.prepend(row);while(history.children.length>12)history.removeChild(history.lastChild)}
+function update(){const c=Math.min(100,chaos);$('count').textContent=n;$('chaos').textContent=c+'%';$('integrity').textContent=integrity+'%';$('chaosBar').style.width=c+'%';$('integrityBar').style.width=integrity+'%';$('status').textContent=integrity>60?'REALITY: UNSTABLE':integrity>25?'REALITY: CRITICAL':'REALITY: COLLAPSING';$('dot').style.background=integrity>60?'var(--g)':'var(--red)';$('undo').classList.toggle('danger',n>=6)}
+$('undo').onclick=()=>{
+ n++;chaos=Math.min(100,chaos+11);integrity=Math.max(0,integrity-8);
+ const ev=events[Math.min(n-1,events.length-1)];write('UNDO #'+n+' // '+ev[0]);write(ev[1]);write(ev[2]);log(ev[0]);effects[(n-1)%effects.length]();update();
+ if(n===3)$('subtitle').textContent='Реальность начала сопротивляться.';
+ if(n===6)$('subtitle').textContent='Кажется, кнопка больше не отменяет действия.';
+ if(n===10){$('endTitle').textContent='РЕАЛЬНОСТЬ НЕ НАЙДЕНА';$('endText').textContent='Вы отменили слишком много. Система предлагает начать сначала. Это не просьба.';$('overlay').classList.add('show');}
+};
+$('reset').onclick=()=>{n=0;chaos=0;integrity=100;body.className='';body.style.filter='';body.style.letterSpacing='';$('heading').innerHTML='ОТМЕНИТЬ<br>РЕАЛЬНОСТЬ';$('subtitle').textContent='Последнее действие будет отменено. Вероятно.';$('dot').style.background='var(--g)';$('status').textContent='REALITY: STABLE';$('undo').classList.remove('danger');feed.innerHTML='<span class="line">[RESET] Реальность восстановлена.</span><span class="line">[OK] Мир существует.</span><span class="line dim">[WAIT] Повторять не рекомендуется.</span>';$('history').innerHTML='<div class="entry"><b>00</b><span>Журнал очищен. Слишком удобно.</span></div>';$('overlay').classList.remove('show');update();};
+$('secret').onclick=()=>{secretClicks++;write('SECRET INPUT '+secretClicks+'/5');if(secretClicks===5){$('endTitle').textContent='ТЫ НАШЁЛ КНОПКУ';$('endText').textContent='Секретная команда принята. Награда: абсолютно ничего. Но ты молодец.';$('overlay').classList.add('show');secretClicks=0;}};
+$('close').onclick=()=>$('overlay').classList.remove('show');
+let t=0;setInterval(()=>{t++;$('clock').textContent=String(Math.floor(t/3600)).padStart(2,'0')+':'+String(Math.floor(t/60)%60).padStart(2,'0')+':'+String(t%60).padStart(2,'0')},1000);
+update();
+})();
+</script></body></html>
