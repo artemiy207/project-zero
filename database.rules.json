@@ -13,7 +13,7 @@
         "done": {
           "$article": {
             ".write": "auth != null && root.child('rooms').child($room).child('members').child(auth.uid).exists()",
-            ".validate": "newData.val() === true"
+            ".validate": "newData.val() == true"
           }
         }
       }
