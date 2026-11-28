@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b0a">
+<meta name="description" content="PROJECT ZERO — секретный мобильный портал">
+<title>PROJECT ZERO // ACCESS</title>
+<style>
+:root{--bg:#070b0a;--panel:#0c1411;--line:#183329;--green:#59ff9a;--muted:#83a795;--white:#e8fff1;--red:#ff657a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#123324 0%,#070b0a 55%);color:var(--white);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.11;background-image:linear-gradient(#59ff9a18 1px,transparent 1px),linear-gradient(90deg,#59ff9a18 1px,transparent 1px);background-size:28px 28px}
+main{width:min(760px,100%);margin:auto;padding:22px 16px 44px;position:relative}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:5px 0 17px;margin-bottom:22px}
+.brand{font-weight:900;letter-spacing:.18em;color:var(--green);font-size:15px}.status{font:11px ui-monospace,monospace;color:var(--muted)}
+.hero{border:1px solid #24513b;background:linear-gradient(145deg,#102319dd,#09100ddd);border-radius:18px;padding:24px 18px;text-align:center;box-shadow:0 15px 60px #0008}
+.tag{font:11px ui-monospace,monospace;color:var(--muted);letter-spacing:.18em}
+h1{font:900 clamp(30px,8vw,48px)/1.1 ui-monospace,monospace;color:var(--green);letter-spacing:.08em;margin:12px 0 7px;text-shadow:0 0 24px #59ff9a55}
+.sub{color:#b3d6c1;margin:0}.scan{margin:20px auto 0;width:76px;height:76px;border:1px solid var(--green);border-radius:18px;display:grid;place-items:center;color:var(--green);font-size:32px;box-shadow:0 0 25px #59ff9a22}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:16px}
+button,.tile{font:inherit;color:var(--white);border:1px solid var(--line);background:linear-gradient(145deg,#101d17,#0a110e);border-radius:13px;padding:15px;text-align:left;min-height:92px;cursor:pointer;transition:.15s}
+button:active{transform:scale(.98);border-color:var(--green)}button:hover{border-color:#347a55}
+.tile b{display:block;color:var(--green);font-size:15px;margin:6px 0 2px}.tile small{color:var(--muted);font-size:12px}
+.ico{font-size:21px}
+.panel{margin-top:15px;border:1px solid var(--line);border-radius:15px;background:#0a120f;padding:16px;display:none}
+.panel.active{display:block}.panel h2{margin:0 0 10px;color:var(--green);font:700 17px ui-monospace,monospace}
+p{color:#c3d9cb}.muted{color:var(--muted);font-size:12px}
+input{width:100%;background:#050907;border:1px solid #28503a;border-radius:9px;padding:12px;color:var(--green);font:14px ui-monospace,monospace;outline:none;margin:7px 0}
+.action{background:#10291b;border-color:#2d7049;color:var(--green);text-align:center;min-height:0;padding:11px 14px;width:100%;margin-top:7px;font-weight:700}
+.terminal{background:#030605;border:1px solid #193a29;border-radius:10px;padding:12px;height:190px;overflow:auto;font:12px/1.6 ui-monospace,monospace;color:var(--green);white-space:pre-wrap}
+.termrow{display:flex;gap:7px}.termrow input{flex:1;min-width:0}.termrow button{width:75px}
+.result{border-left:2px solid var(--green);padding:10px 12px;background:#0e1c14;border-radius:0 8px 8px 0;margin:10px 0;color:#d9ffe5}
+footer{text-align:center;margin:25px 0 0;color:#557463;font:10px ui-monospace,monospace;letter-spacing:.1em}
+@media(max-width:390px){main{padding:15px 12px 35px}.grid{gap:8px}.tile{padding:12px;min-height:88px}}
+</style>
+</head>
+<body><main>
+<header><div class="brand">◈ PROJECT ZERO</div><div class="status" id="clock">SYSTEM ONLINE</div></header>
+<section class="hero">
+ <div class="tag">NFC ACCESS NODE // PUBLIC INTERFACE</div>
+ <h1>ACCESS GRANTED</h1>
+ <p class="sub">Устройство обнаружено. Добро пожаловать в систему.</p>
+ <div class="scan">⌁</div>
+ <div class="muted" style="margin-top:12px">SESSION <span id="session">----</span> · VISITS <span id="visits">1</span></div>
+</section>
+<section class="grid">
+ <button class="tile" data-open="terminal"><span class="ico">⌨️</span><b>Терминал</b><small>Секретные команды</small></button>
+ <button class="tile" data-open="missions"><span class="ico">🎯</span><b>Миссии</b><small>Случайные задания</small></button>
+ <button class="tile" data-open="archive"><span class="ico">🗄️</span><b>Секретный архив</b><small>Найди код доступа</small></button>
+ <button class="tile" data-open="cipher"><span class="ico">🔐</span><b>Шифровальщик</b><small>Послания Цезаря</small></button>
+ <button class="tile" data-open="reaction"><span class="ico">⚡</span><b>Тест реакции</b><small>Проверь скорость</small></button>
+ <button class="tile" data-open="about"><span class="ico">ⓘ</span><b>О системе</b><small>Информация о портале</small></button>
+</section>
+<section class="panel" id="terminal"><h2>ROOT TERMINAL</h2><div class="terminal" id="termout">PROJECT ZERO terminal v1.0\nВведите help для списка команд.\n</div><div class="termrow"><input id="cmd" placeholder="Введите команду..." autocomplete="off"><button class="action" id="run">RUN</button></div></section>
+<section class="panel" id="missions"><h2>СЛУЧАЙНАЯ МИССИЯ</h2><p id="missionText">Запроси задание у системы.</p><button class="action" id="newMission">СГЕНЕРИРОВАТЬ МИССИЮ</button></section>
+<section class="panel" id="archive"><h2>ЗАКРЫТЫЙ АРХИВ</h2><p>Введите код доступа. Подсказка: стандартный код первого уровня — <b>ZERO</b>.</p><input id="pass" placeholder="ACCESS CODE"><button class="action" id="unlock">РАЗБЛОКИРОВАТЬ</button><div id="archiveResult"></div></section>
+<section class="panel" id="cipher"><h2>ШИФРОВАЛЬЩИК ЦЕЗАРЯ</h2><p class="muted">Сдвиг букв на 3 позиции. Работает с латиницей и кириллицей.</p><input id="plain" placeholder="Текст для шифрования"><button class="action" id="encode">ЗАШИФРОВАТЬ</button><div class="result" id="cipherResult" style="display:none;overflow-wrap:anywhere"></div></section>
+<section class="panel" id="reaction"><h2>ТЕСТ РЕАКЦИИ</h2><p id="reactionText">Нажми «СТАРТ». Когда поле станет зелёным — коснись его как можно быстрее.</p><button class="action" id="reactionBtn">СТАРТ</button></section>
+<section class="panel" id="about"><h2>ОБЪЕКТ ZERO</h2><p>PROJECT ZERO — экспериментальный мобильный портал, открываемый NFC-меткой.</p><p class="muted">Сайт не считывает UID метки, не получает доступ к NFC-чипу и не является системой аутентификации. Секретный архив здесь демонстрационный: код встроен в страницу.</p></section>
+<footer>PROJECT ZERO // MOBILE INTERFACE // NO APP REQUIRED</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const panels=[...document.querySelectorAll('.panel')];
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{panels.forEach(p=>p.classList.remove('active'));$(b.dataset.open).classList.add('active');$(b.dataset.open).scrollIntoView({behavior:'smooth',block:'nearest'});}));
+const now=new Date();$('clock').textContent=now.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})+' // ONLINE';
+$('session').textContent=Math.random().toString(16).slice(2,8).toUpperCase();
+try{let n=+(localStorage.pzVisits||0)+1;localStorage.pzVisits=n;$('visits').textContent=n}catch(e){}
+const lines=['Проверь, сколько времени ты сможешь не смотреть на экран.','Найди вокруг себя предмет с логотипом.','Придумай кодовое имя для сегодняшнего дня.','Зашифруй короткое сообщение и отправь другу.','Узнай название радиостанции из другой страны на radio.garden.','Придумай секретный пароль из трёх несвязанных слов.','Найди предмет, который выглядит как реквизит из научной фантастики.'];
+$('newMission').onclick=()=>{$('missionText').textContent=lines[Math.floor(Math.random()*lines.length)];};
+$('unlock').onclick=()=>{$('archiveResult').innerHTML=$('pass').value.trim().toUpperCase()==='ZERO'?'<div class="result">ДОСТУП ОТКРЫТ<br>Архив первого уровня: «Самый надёжный секрет — тот, который не нужно хранить на чужом устройстве».</div>':'<div class="result" style="border-color:var(--red)">ДОСТУП ОТКЛОНЁН</div>';};
+const alphabets=['ABCDEFGHIJKLMNOPQRSTUVWXYZ','АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ'];
+$('encode').onclick=()=>{let s=$('plain').value;let out='';for(const ch of s){let found=false;for(const a of alphabets){let i=a.indexOf(ch.toUpperCase());if(i>=0){out+=a[(i+3)%a.length];found=true;break;}}if(!found)out+=ch;}$('cipherResult').style.display='block';$('cipherResult').textContent=out||'Введите текст';};
+const output=$('termout');function log(s){output.textContent+=s+'\n';output.scrollTop=output.scrollHeight;}
+function command(){let c=$('cmd').value.trim().toLowerCase();$('cmd').value='';log('> '+c);const cmds={help:'Доступные команды: help, status, time, mission, about, clear',status:'SYSTEM: ONLINE\nNFC PORTAL: READY\nSECURITY: DEMO MODE',time:'LOCAL TIME: '+new Date().toLocaleString('ru-RU'),mission:lines[Math.floor(Math.random()*lines.length)],about:'PROJECT ZERO v1.0 // public access node',clear:'__CLEAR__'};let r=cmds[c]||'Команда не найдена. Введите help.';if(r==='__CLEAR__')output.textContent='';else log(r);}
+$('run').onclick=command;$('cmd').addEventListener('keydown',e=>{if(e.key==='Enter')command();});
+let waiting=false,start=0,timer=null;
+$('reactionBtn').onclick=()=>{const b=$('reactionBtn');if(!waiting){b.textContent='ЖДИ ЗЕЛЁНОГО СИГНАЛА…';$('reactionText').textContent='Не нажимай раньше времени!';b.style.background='#34251a';let delay=1200+Math.random()*3500;timer=setTimeout(()=>{waiting=true;start=performance.now();b.textContent='ЖМИ СЕЙЧАС!';b.style.background='#164b2d';},delay);}else{let ms=Math.round(performance.now()-start);waiting=false;b.textContent='ЕЩЁ РАЗ';b.style.background='';$('reactionText').textContent='Твоя реакция: '+ms+' мс';}};
+</script></body></html>
