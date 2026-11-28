@@ -14,9 +14,16 @@
 <footer>PROJECT ZERO // STUDY TOGETHER // NO PAYMENT REQUIRED</footer></main>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 <script>
-// Firebase Realtime Database URL уже указан. Добавь apiKey и projectId из настроек Web App в Firebase Console.
+// Firebase Web App configuration. Realtime Database + anonymous authentication.
 const firebaseConfig = {
-  databaseURL: "https://zero-cd0f2-default-rtdb.firebaseio.com/"
+  apiKey: "AIzaSyB5OXoUiSeBkCphzqOy49QLgbYZZ0nuI1k",
+  authDomain: "zero-cd0f2.firebaseapp.com",
+  databaseURL: "https://zero-cd0f2-default-rtdb.firebaseio.com",
+  projectId: "zero-cd0f2",
+  storageBucket: "zero-cd0f2.firebasestorage.app",
+  messagingSenderId: "850774278312",
+  appId: "1:850774278312:web:b74a169f2070e921dac29d",
+  measurementId: "G-5EHG9LQT1H"
 };
 const LOCAL_KEY='pz-law-progress-v1';
 const chapters=[
